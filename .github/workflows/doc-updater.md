@@ -19,14 +19,7 @@ on:
 
 if: needs.pre_activation.outputs.check_result == 'success'
 
-network:
-  allowed:
-  - defaults
-  - dotnet
-  - node
-  - python
-  - rust
-  - java
+network: defaults
 
 permissions:
   contents: read
@@ -38,7 +31,7 @@ tools:
   github:
     toolsets: [default]
   edit:
-  bash: true
+  bash: ["cat", "ls", "find", "grep", "head", "tail", "wc", "date", "git"]
 
 timeout-minutes: 30
 
@@ -47,7 +40,7 @@ safe-outputs:
     expires: 2d
     title-prefix: "[docs] "
     labels: [documentation, automation]
-    draft: false
+    draft: true
     protected-files: fallback-to-issue
 
 source: githubnext/agentics/workflows/doc-updater.md@4bc8419fad05e6b032741cbfd189986700bcf71c
